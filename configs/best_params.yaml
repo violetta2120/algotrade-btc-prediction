@@ -1,0 +1,23 @@
+models:
+  xgboost:
+    params:
+      n_estimators: 250
+      max_depth: 6
+      learning_rate: 0.11374743292012256
+      subsample: 0.5739209617699152
+      colsample_bytree: 0.8124515108207497
+      min_child_weight: 6
+      gamma: 0.9642741535274091
+      reg_alpha: 1.0228740038873678
+      reg_lambda: 0.0020457569876019387
+  lightgbm:
+    params:
+      n_estimators: 250
+      max_depth: 5
+      learning_rate: 0.04474773053754796
+      num_leaves: 196
+      min_child_samples: 32
+      subsample: 0.6291075175538194
+      colsample_bytree: 0.8265927013399395
+      reg_alpha: 0.0002498381277055904
+      reg_lambda: 0.060501010068168284

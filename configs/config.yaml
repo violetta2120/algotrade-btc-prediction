@@ -1,0 +1,174 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# BTC Direction Prediction — Project Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Asset settings
+asset:
+  symbol: "BTC/USDT"
+  cm_asset: "btc"
+  start_date: "2019-01-01"
+  end_date: null
+
+# Timeframes
+timeframes:
+  daily: "1d"
+  intraday: "4h"
+
+# Paths (relative to project root)
+paths:
+  raw:       "data/raw"
+  processed: "data/processed"
+  external:  "data/external"
+  reports:   "reports/figures"
+  models:    "models/saved"
+
+# ── Experiments ───────────────────────────────────────────────────────────────
+experiments:
+
+  primary:
+    name: "Primary — 1-Day Binary"
+    description: >
+      Predict whether BTC closes higher tomorrow than today.
+      Standard binary classification. Baseline experiment.
+    target_col: "y_1d"
+    horizon: 1
+    dead_zone: null          # No dead zone — all days included
+    enabled: true
+
+  experiment_a:
+    name: "Experiment A — 1-Day Dead Zone (θ=1%)"
+    description: >
+      Same as Primary but rows where |return| < 1% are excluded from
+      training and evaluation. Forces the model to learn from meaningful
+      moves only. Expected to improve Sharpe ratio significantly.
+    target_col: "y_1d_dz"
+    horizon: 1
+    dead_zone: 0.01          # 1% threshold
+    enabled: true
+
+  experiment_b:
+    name: "Experiment B — Horizon Study"
+    description: >
+      Train XGBoost on direction prediction at k = 1, 5, 10, 20 days ahead.
+      Hypothesis: on-chain metrics (slow signals) are more predictive at
+      longer horizons. Compare accuracy and Sharpe across horizons.
+    horizons: [1, 5, 10, 20]
+    dead_zone: null
+    enabled: true
+
+  experiment_c:
+    name: "Experiment C — Price Regression"
+    description: >
+      Predict the 1-day log-return (not raw price — see targets.py for why).
+      From the predicted return we reconstruct predicted price and derive a
+      trading signal (positive return = go long). All 3 model architectures
+      have regression variants with identical capacity for fair comparison.
+      Key comparison: does knowing the predicted magnitude (regression) help
+      more than just knowing the direction (classification)?
+    horizon: 1
+    target_col: "y_logret_1d"
+    enabled: true
+
+# ── Models ────────────────────────────────────────────────────────────────────
+models:
+
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 500
+      max_depth: 6
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      min_child_weight: 5
+      gamma: 0.1
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      eval_metric: "logloss"
+      early_stopping_rounds: 50
+      random_state: 42
+      n_jobs: -1
+
+  lightgbm:
+    enabled: true
+    params:
+      n_estimators: 500
+      max_depth: 6
+      learning_rate: 0.05
+      num_leaves: 31
+      subsample: 0.8
+      colsample_bytree: 0.8
+      min_child_samples: 20
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+      random_state: 42
+      n_jobs: -1
+      verbose: -1
+
+  lstm:
+    enabled: true
+    params:
+      seq_len: 30
+      hidden_size: 128
+      num_layers: 2
+      dropout: 0.3
+      batch_size: 64
+      epochs: 100
+      lr: 0.001
+      patience: 15
+      random_state: 42
+
+# ── Train / Validation / Test Split ──────────────────────────────────────────
+split:
+  train_end:  "2021-12-31"
+  val_end:    "2022-12-31"
+  # Test: 2023-01-01 → present (never touched during training)
+
+# ── Backtesting ───────────────────────────────────────────────────────────────
+backtest:
+  transaction_fee: 0.001     # 0.1% per trade (Binance taker)
+  slippage: 0.0005           # 0.05% slippage assumption
+  initial_capital: 10000     # USD
+  execute_at: "open"         # Enter at next-day open (avoids look-ahead)
+  allow_short: false         # True = long/short; False = long-only + cash
+
+# ── Macro tickers ─────────────────────────────────────────────────────────────
+macro:
+  tickers:
+    "^GSPC":     "sp500"
+    "GC=F":      "gold"
+    "DX-Y.NYB":  "dxy"
+    "^VIX":      "vix"
+    "^TNX":      "treasury_10y"
+  ffill_limit: 3
+
+# ── On-chain metrics ──────────────────────────────────────────────────────────
+onchain:
+  base_url: "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
+  page_size: 10000
+  rate_limit_sleep: 0.3
+  metrics:
+    - "AdrActCnt"
+    - "TxCnt"
+    - "HashRate"
+    - "CapRealUSD"
+    - "NVTAdj"
+    - "FeeTotUSD"
+    - "SplyAct1yr"
+    - "VtyDayRet30d"
+    - "PriceUSD"
+
+# ── Sentiment ──────────────────────────────────────────────────────────────────
+sentiment:
+  fng_url: "https://api.alternative.me/fng/?limit=0&format=json"
+  trends_keywords: ["bitcoin", "buy bitcoin", "crypto"]
+  trends_ffill_limit: 7
+
+# ── Merge ──────────────────────────────────────────────────────────────────────
+merge:
+  ffill_limit: 7
+  max_missing_pct: 0.30
+
+# Reproducibility
+seed: 42

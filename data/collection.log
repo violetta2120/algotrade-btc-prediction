@@ -1,0 +1,83 @@
+10:49:09 | INFO     | collect_data | ============================================================
+10:49:09 | INFO     | collect_data | BTC Direction Prediction — Data Collection
+10:49:09 | INFO     | collect_data | ============================================================
+10:49:09 | INFO     | collect_data | Start date : 2019-01-01
+10:49:09 | INFO     | collect_data | Symbol     : BTC/USDT
+10:49:09 | INFO     | collect_data | Output dir : /home/suhoruko/Algotrade/data/raw
+10:49:09 | INFO     | collect_data | 
+[1/5] Fetching Binance OHLCV ...
+10:49:09 | INFO     | src.data.fetch_price | Fetching BTC/USDT [1d] from 2019-01-01 ...
+10:49:17 | INFO     | src.data.fetch_price | ✅ BTC/USDT [1d]: 2724 candles | 2019-01-01 → 2026-06-16
+10:49:17 | INFO     | src.data.fetch_price |    Saved → /home/suhoruko/Algotrade/data/raw/btc_daily_ohlcv.csv
+10:49:17 | INFO     | src.data.fetch_price | Fetching BTC/USDT [4h] from 2019-01-01 ...
+10:49:26 | INFO     | src.data.fetch_price | ✅ BTC/USDT [4h]: 16335 candles | 2019-01-01 → 2026-06-16
+10:49:27 | INFO     | src.data.fetch_price |    Saved → /home/suhoruko/Algotrade/data/raw/btc_4h_ohlcv.csv
+10:49:28 | INFO     | src.data.fetch_price | ✅ 4H → daily aggregation: 2724 rows × 6 features
+10:49:28 | INFO     | collect_data | 
+[2/5] Fetching macro data ...
+10:49:28 | INFO     | src.data.fetch_macro | Fetching macro data from Yahoo Finance (5 tickers)...
+10:49:30 | INFO     | src.data.fetch_macro |   ✅ sp500           1873 obs | 2019-01-02 → 2026-06-15
+10:49:30 | INFO     | src.data.fetch_macro |   ✅ gold            1876 obs | 2019-01-02 → 2026-06-16
+10:49:31 | INFO     | src.data.fetch_macro |   ✅ dxy             1875 obs | 2019-01-02 → 2026-06-16
+10:49:31 | INFO     | src.data.fetch_macro |   ✅ vix             1874 obs | 2019-01-02 → 2026-06-16
+10:49:32 | INFO     | src.data.fetch_macro |   ✅ treasury_10y    1872 obs | 2019-01-02 → 2026-06-12
+10:49:32 | INFO     | src.data.fetch_macro | ✅ Macro data: 2723 days × 5 assets
+10:49:32 | INFO     | src.data.fetch_macro |    Saved → /home/suhoruko/Algotrade/data/external/macro_data.csv
+10:49:32 | INFO     | collect_data | 
+[3/5] Fetching sentiment data ...
+10:49:32 | INFO     | src.data.fetch_sentiment | Fetching Fear & Greed Index from alternative.me ...
+10:49:34 | INFO     | src.data.fetch_sentiment | ✅ Fear & Greed: 3054 obs | 2018-02-01 → 2026-06-16
+10:49:34 | INFO     | src.data.fetch_sentiment |    Saved → /home/suhoruko/Algotrade/data/external/fear_greed.csv
+10:49:34 | INFO     | src.data.fetch_sentiment | Fetching Google Trends for ['bitcoin', 'buy bitcoin', 'crypto'] ...
+10:49:35 | ERROR    | src.data.fetch_sentiment | Google Trends fetch failed: The request failed: Google returned a response with code 429
+10:49:35 | INFO     | collect_data | 
+[4/5] Fetching on-chain metrics ...
+10:49:35 | INFO     | src.data.fetch_onchain | Fetching 9 on-chain metrics from CoinMetrics Community API ...
+10:49:39 | INFO     | src.data.fetch_onchain |   ✅ AdrActCnt            2723 obs  [Active addresses — unique senders + receivers]
+10:49:40 | INFO     | src.data.fetch_onchain |   ✅ TxCnt                2723 obs  [Transaction count — daily network throughput]
+10:49:41 | INFO     | src.data.fetch_onchain |   ✅ HashRate             2723 obs  [Mining hash rate (TH/s) — miner commitment proxy]
+10:49:41 | WARNING  | src.data.fetch_onchain |   HTTP error for CapRealUSD: 403 Client Error: Forbidden for url: https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapRealUSD&start_time=2019-01-01T00%3A00%3A00Z&frequency=1d&page_size=10000
+10:49:41 | WARNING  | src.data.fetch_onchain |   ❌ CapRealUSD           unavailable in community tier
+10:49:41 | WARNING  | src.data.fetch_onchain |   HTTP error for NVTAdj: 403 Client Error: Forbidden for url: https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=NVTAdj&start_time=2019-01-01T00%3A00%3A00Z&frequency=1d&page_size=10000
+10:49:41 | WARNING  | src.data.fetch_onchain |   ❌ NVTAdj               unavailable in community tier
+10:49:42 | WARNING  | src.data.fetch_onchain |   HTTP error for FeeTotUSD: 403 Client Error: Forbidden for url: https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FeeTotUSD&start_time=2019-01-01T00%3A00%3A00Z&frequency=1d&page_size=10000
+10:49:42 | WARNING  | src.data.fetch_onchain |   ❌ FeeTotUSD            unavailable in community tier
+10:49:42 | WARNING  | src.data.fetch_onchain |   HTTP error for SplyAct1yr: 403 Client Error: Forbidden for url: https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyAct1yr&start_time=2019-01-01T00%3A00%3A00Z&frequency=1d&page_size=10000
+10:49:42 | WARNING  | src.data.fetch_onchain |   ❌ SplyAct1yr           unavailable in community tier
+10:49:42 | WARNING  | src.data.fetch_onchain |   HTTP error for VtyDayRet30d: 403 Client Error: Forbidden for url: https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=VtyDayRet30d&start_time=2019-01-01T00%3A00%3A00Z&frequency=1d&page_size=10000
+10:49:42 | WARNING  | src.data.fetch_onchain |   ❌ VtyDayRet30d         unavailable in community tier
+10:49:43 | INFO     | src.data.fetch_onchain |   ✅ PriceUSD             2723 obs  [CoinMetrics reference price (sanity check vs Binance)]
+10:49:43 | INFO     | src.data.fetch_onchain | ✅ On-chain: 2723 days × 4 metrics | 2019-01-01 → 2026-06-15
+10:49:43 | INFO     | src.data.fetch_onchain |    Saved → /home/suhoruko/Algotrade/data/external/onchain_metrics.csv
+10:49:43 | INFO     | collect_data | 
+[5/5] Merging all sources ...
+10:49:43 | INFO     | src.data.merge | Anchor: BTC daily OHLCV — 2724 rows × 5 cols
+10:49:43 | INFO     | src.data.merge |   ✅ 4H intraday    +6 columns
+10:49:43 | INFO     | src.data.merge |   ✅ Macro          +5 columns
+10:49:43 | INFO     | src.data.merge |   ✅ Fear & Greed   +2 columns
+10:49:43 | WARNING  | src.data.merge |   ⚠  Google Trends: skipped (None or empty)
+10:49:43 | INFO     | src.data.merge |   ✅ On-Chain       +4 columns
+10:49:43 | INFO     | src.data.merge | ✅ Merged: 2724 rows × 23 cols | 2019-01-01 → 2026-06-16
+10:49:43 | INFO     | src.data.merge | =======================================================
+10:49:43 | INFO     | src.data.merge | DATA VALIDATION REPORT
+10:49:43 | INFO     | src.data.merge | =======================================================
+10:49:43 | INFO     | src.data.merge | Shape     : 2724 rows × 23 cols
+10:49:43 | INFO     | src.data.merge | Date range: 2019-01-01 → 2026-06-16
+10:49:43 | INFO     | src.data.merge | ✅ Date index continuous — no gaps
+10:49:43 | INFO     | src.data.merge | ✅ No duplicate index entries
+10:49:43 | INFO     | src.data.merge | ✅ No numeric columns with >5%% missing
+10:49:43 | INFO     | src.data.merge | BTC close range: $3398 – $124659 | zeros: 0
+10:49:43 | INFO     | src.data.merge | ✅ No constant columns
+10:49:43 | INFO     | src.data.merge | =======================================================
+10:49:43 | INFO     | src.data.merge | VALIDATION PASSED ✅
+10:49:43 | INFO     | src.data.merge | =======================================================
+10:49:43 | INFO     | collect_data | 
+✅ Saved raw_dataset.csv → /home/suhoruko/Algotrade/data/raw/raw_dataset.csv
+10:49:43 | INFO     | collect_data | ✅ Saved raw_dataset.parquet
+10:49:43 | INFO     | collect_data | ✅ Saved metadata.json → /home/suhoruko/Algotrade/data/raw/metadata.json
+10:49:43 | INFO     | collect_data | 
+============================================================
+10:49:43 | INFO     | collect_data | COLLECTION COMPLETE
+10:49:43 | INFO     | collect_data | Dataset: 2724 days × 23 features
+10:49:43 | INFO     | collect_data | Next step: python feature_engineering.py
+10:49:43 | INFO     | collect_data | ============================================================
